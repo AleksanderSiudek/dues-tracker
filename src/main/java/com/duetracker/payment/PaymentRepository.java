@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class PaymentRepository {
+
     private final PaymentRepositoryJpa jpa;
 
     public PaymentRepository(PaymentRepositoryJpa jpa) {
@@ -16,8 +17,9 @@ public class PaymentRepository {
         jpa.deleteAll();
     }
 
-    public void save(Payment payment) {
-        jpa.save(PaymentMapper.toEntity(payment));
+    public Payment save(Payment payment) {
+        var saved = jpa.save(PaymentMapper.toEntity(payment));
+        return PaymentMapper.toDomain(saved);
     }
 
     public List<Payment> findByMember(Long memberId) {
