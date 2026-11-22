@@ -10,6 +10,6 @@ public class PaymentMapper {
     }
 
     public static Payment toDomain(PaymentEntity entity) {
-        return new Payment(entity.getIdOfMember(), entity.getAmount(), entity.getDate());
+        return new Payment(entity.getId(),entity.getIdOfMember(), entity.getAmount(), entity.getDate());
     }
 }

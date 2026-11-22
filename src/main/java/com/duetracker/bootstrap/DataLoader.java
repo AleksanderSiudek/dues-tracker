@@ -33,10 +33,10 @@ public class DataLoader implements CommandLineRunner {
         // Member 1 paid in full and will not be a debtor.
         memberRepository.save(new Member(1L, "Jan Kowalski"));
         chargeRepository.save(new Charge(1L, new BigDecimal("100.00"), LocalDate.of(2026, 7, 1), "rent 07/2026"));
-        paymentRepository.save(new Payment(1L, new BigDecimal("100.00"), LocalDate.of(2026, 7, 5)));
+        paymentRepository.save(new Payment(null,1L, new BigDecimal("100.00"), LocalDate.of(2026, 7, 5)));
         // Member 2 underpaid and will be a debtor.
         memberRepository.save(new Member(2L, "Anna Nowak"));
         chargeRepository.save(new Charge(2L, new BigDecimal("100.00"), LocalDate.of(2026, 7, 1), "rent 07/2026"));
-        paymentRepository.save(new Payment(2L, new BigDecimal("60.00"), LocalDate.of(2026, 7, 5)));
+        paymentRepository.save(new Payment(null,2L, new BigDecimal("60.00"), LocalDate.of(2026, 7, 5)));
     }
 }

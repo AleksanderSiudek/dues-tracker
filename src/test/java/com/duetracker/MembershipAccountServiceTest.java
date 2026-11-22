@@ -37,8 +37,8 @@ public class MembershipAccountServiceTest extends AbstractIntegrationTest {
         memberRepository.save(new Member(2L, "Anna Nowak"));
         chargeRepository.save(new Charge(1L, new BigDecimal("10.00"), LocalDate.of(2026, 7, 3), "payment"));
         chargeRepository.save(new Charge(2L, new BigDecimal("10.00"), LocalDate.of(2026, 7, 3), "payment"));
-        paymentRepository.save(new Payment(1L, new BigDecimal("10.00"), LocalDate.of(2026, 7, 2)));
-        paymentRepository.save(new Payment(2L, new BigDecimal("7.00"), LocalDate.of(2026, 7, 2)));
+        paymentRepository.save(new Payment(null,1L, new BigDecimal("10.00"), LocalDate.of(2026, 7, 2)));
+        paymentRepository.save(new Payment(null,2L, new BigDecimal("7.00"), LocalDate.of(2026, 7, 2)));
     }
 
     @Test
