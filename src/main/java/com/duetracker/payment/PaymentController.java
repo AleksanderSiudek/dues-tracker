@@ -37,7 +37,7 @@ public class PaymentController {
             throw new MemberNotFoundException("Member not found: " + request.idOfMember());
         }
         var payment = PaymentDtoMapper.toDomain(request);
-        paymentRepository.save(payment);
-        return PaymentDtoMapper.toResponse(payment);
+        var savedPayment = paymentRepository.save(payment);
+        return PaymentDtoMapper.toResponse(savedPayment);
     }
 }

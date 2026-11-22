@@ -4,13 +4,14 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.springframework.http.MediaType;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import com.duetracker.charge.Charge;
 import com.duetracker.charge.ChargeRepository;
 import com.duetracker.member.Member;
@@ -40,10 +41,20 @@ class PaymentControllerTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void checkIfIdExists() throws Exception {
+    void listedPaymentsContainId() throws Exception {
         mockMvc.perform(get("/payments"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].id").exists());
 
     }
+    @Test
+    void createdPaymentReturnsId() throws Exception{
+    mockMvc.perform(post("/payments")
+        .contentType(MediaType.APPLICATION_JSON)
+        .content("""
+                {"idOfMember": 2, "amount": 30.00, "date": "2026-03-01"}
+                """))
+                                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").exists());
+            }
 }
