@@ -19,7 +19,6 @@ import com.duetracker.payment.Payment;
 import com.duetracker.payment.PaymentRepository;
 
 class DebtorControllerTest extends AbstractIntegrationTest {
-
     @Autowired
     private MockMvc mockMvc;
     @Autowired
@@ -36,7 +35,7 @@ class DebtorControllerTest extends AbstractIntegrationTest {
         memberRepository.deleteAll();
         memberRepository.save(new Member(2L, "Anna Nowak"));
         chargeRepository.save(new Charge(2L, new BigDecimal("100.00"), LocalDate.of(2026, 1, 27), "payment"));
-        paymentRepository.save(new Payment(null,2L, new BigDecimal("60.00"), LocalDate.of(2026, 2, 27)));
+        paymentRepository.save(new Payment(null, 2L, new BigDecimal("60.00"), LocalDate.of(2026, 2, 27)));
     }
 
     @Test

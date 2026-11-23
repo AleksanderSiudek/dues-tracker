@@ -6,7 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class PaymentRepository {
-
     private final PaymentRepositoryJpa jpa;
 
     public PaymentRepository(PaymentRepositoryJpa jpa) {
@@ -15,6 +14,10 @@ public class PaymentRepository {
 
     public void deleteAll() {
         jpa.deleteAll();
+    }
+
+    public void deleteById(Long id) {
+        jpa.deleteById(id);
     }
 
     public Payment save(Payment payment) {
